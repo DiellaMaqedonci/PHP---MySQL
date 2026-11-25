@@ -11,6 +11,7 @@ if (!empty($_SESSION['username'])) {
 $error = $_SESSION['login_error'] ?? null;
 unset($_SESSION['login_error']);
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
