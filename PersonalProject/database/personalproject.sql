@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 23, 2026 at 04:14 PM
+-- Generation Time: Dec 07, 2026 at 04:11 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -70,6 +70,14 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `name`, `surname`, `username`, `email`, `password`, `is_admin`) VALUES
+(1, 'diella', '', 'diella', 'diella@gmail.com', '$2y$10$M958/P6GdCqBXFeWDCuNJuRphsaEVfq5gWme3hC.xWeXBN4KGyYQG', 1),
+(2, 'alexandra', '', 'alexandra', 'alexandra@gmail.com', '$2y$10$Tt2n..4xj2V4CHg0mlhgteYu04c//RN6jHNqGyTkNkwa./GTIiRzC', 0);
+
+--
 -- Indexes for dumped tables
 --
 
@@ -111,7 +119,7 @@ ALTER TABLE `borrowings`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
