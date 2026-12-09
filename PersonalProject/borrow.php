@@ -31,6 +31,15 @@
 		exit;
 	}
 
+	//Do not accept more copies than the library has
+	$stock = $conn->prepare("SELECT book_quantity FROM books WHERE id = :id");
+	$stock->bindParam(':id', $book_id, PDO::PARAM_INT);
+	$stock->execute();
+	$available = $stock->fetchColumn();
+	if ($available === false || $nr_borrowings > (int)$available) {
+		die("Only " . (int)$available . " copies are available. <a href='details.php?id=" . $book_id . "'>Go back</a>");
+	}
+
 	//Inserting the new data into database
 	$sql = "INSERT INTO borrowings(user_id, book_id, nr_borrowings, date, time) VALUES (:user_id, :book_id, :nr_borrowings, :date, :time)";
 

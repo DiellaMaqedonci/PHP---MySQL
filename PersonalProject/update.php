@@ -24,23 +24,24 @@ We will get the changed data from edit.php file and update them into database
 		$book_quantity = trim($_POST['book_quantity'] ?? '');
 		$book_rating = $_POST['book_rating'] ?? '';
 
-		if ($id <= 0 || $book_name === '' || $book_author === '' || $book_desc === '' || $book_quantity === '' || !is_numeric($book_rating)) {
+		if ($id <= 0 || $book_name === '' || $book_author === '' || $book_desc === '' || $book_quantity === '' || !ctype_digit($book_quantity) || !is_numeric($book_rating)) {
 			die("Invalid data. Please go back and fill in all fields correctly.");
 		}
 
 		//The id is only used in WHERE; changing a primary key in SET makes no sense
-		$sql = "UPDATE books SET book_name=:book_name, book_author=:book_author, book_desc=:book_desc, book_quality=:book_quality, book_rating=:book_rating WHERE id=:id";
+		$sql = "UPDATE books SET book_name=:book_name, book_author=:book_author, book_desc=:book_desc, book_quantity=:book_quantity, book_rating=:book_rating WHERE id=:id";
 
 		$prep = $conn->prepare($sql);
 		$prep->bindParam(':id',$id, PDO::PARAM_INT);
 		$prep->bindParam(':book_name',$book_name);
         $prep->bindParam(':book_author',$book_author);
 		$prep->bindParam(':book_desc',$book_desc);
-		$prep->bindParam(':book_quantity',$book_quantity);
+		$book_quantity = (int)$book_quantity;
+		$prep->bindParam(':book_quantity',$book_quantity, PDO::PARAM_INT);
 		$prep->bindParam(':book_rating',$book_rating);
 
 		$prep->execute();
 	}
 
-	header("Location: dashboard.php");
+	header("Location: list_books.php");
 	exit;
